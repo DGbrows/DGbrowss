@@ -340,13 +340,21 @@ body:hover .cursor { opacity: 1; }
 .academy-bottom { margin-top: auto; }
 .academy-card h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: #fff; margin-bottom: 1.6rem; line-height: 1.25; }
 .academy-facts { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.8rem; }
-.academy-facts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; color: #b6ab9c; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.85rem; }
-.academy-facts li span { color: var(--gold-light); font-family: var(--serif); font-size: 0.95rem; text-transform: none; letter-spacing: 0; text-align: right; }
-.academy-price { font-family: var(--serif); font-size: 2.1rem; color: var(--gold-light); margin-bottom: 1.6rem; }
+.academy-facts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.85rem; }
+.academy-facts-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #b6ab9c; flex-shrink: 0; }
+.academy-facts-value { color: var(--gold-light); font-family: var(--serif); font-size: 0.95rem; text-align: right; }
+.academy-price { font-family: var(--serif); font-size: 2.1rem; color: var(--gold-light); margin: -0.6rem 0 1.2rem; line-height: 1; }
+.academy-intro { font-size: 0.85rem; line-height: 1.8; color: #d8cec0; margin-bottom: 1.8rem; min-height: 5.4em; }
+.academy-sub { display: block; font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase; color: #b6ab9c; margin: -0.6rem 0 1.4rem; }
+.academy-content { margin-bottom: 2rem; }
+.academy-content-label { display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #b6ab9c; margin-bottom: 1rem; }
+.academy-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.academy-list li { position: relative; padding-left: 1.3rem; font-size: 0.86rem; line-height: 1.55; color: #e6ddd0; }
+.academy-list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.6rem; height: 1px; background: var(--gold-light); }
 .academy-card .btn { width: 100%; text-align: center; margin-bottom: 0.7rem; }
 .academy-card .btn-outline { border: 1px solid rgba(244,237,226,0.4); color: #f4ede2; }
 .academy-card .btn-outline:hover { background: rgba(244,237,226,0.1); }
-@media (max-width: 900px){ .academy-inner { grid-template-columns: 1fr; gap: 3rem; } .academy-grid { grid-template-columns: 1fr; max-width: 600px; gap: 2rem; } .academy-head { margin-bottom: 3rem; } }
+@media (max-width: 900px){ .academy-inner { grid-template-columns: 1fr; gap: 3rem; } .academy-grid { grid-template-columns: 1fr; max-width: 600px; gap: 2rem; } .academy-head { margin-bottom: 3rem; } .academy-intro { min-height: 0; } }
 @media (max-width: 600px){ .academy-section { padding: 6rem 2rem; } .academy-card { padding: 1.8rem; } .academy-card .btn { padding: 1rem 1rem; letter-spacing: 0.12em; } .academy-head { text-align: left; } .academy-head.academy-text p { margin: 0; } }
 /* ===== FAQ ===== */
 .faq-section { padding: 9rem 4rem; border-top: 1px solid var(--border); }
@@ -720,39 +728,78 @@ footer { background: var(--ink); border-top: 1px solid var(--border); padding: 5
 <!-- ACADEMY -->
 <section class="academy-section" id="academy">
   <div class="academy-head academy-text reveal">
-    <span class="s-label">DG Brows Academy</span>
-    <h2>Opleidingen <em>op maat</em></h2>
-    <p>Twee opleidingen, elk met een eigen focus. Kies de cursus die past bij jouw ervaring en ambitie.</p>
+    <span class="s-label">DG Brows &middot; Academy</span>
+    <h2>Onze <em>opleidingen</em></h2>
+    <span class="academy-sub">Professional brow education</span>
+    <p>Twee opleidingen, elk met een eigen focus. De Allround Brow Artist heeft het meest uitgebreide lesprogramma.</p>
   </div>
   <div class="academy-grid">
     <article class="academy-card reveal">
-      <span class="academy-tag">Complete opleiding</span>
-      <h3>Allround Brow Artist Cursus</h3>
+      <span class="academy-tag">Specialisatie</span>
+      <h3>Brow Lamination, Mapping &amp; Shaping</h3>
+      <div class="academy-price">&euro;599</div>
+      <p class="academy-intro">Een gespecialiseerde opleiding gericht op brow lamination, brow mapping en brow shaping, inclusief praktijktraining op een model en starterkit.</p>
       <ul class="academy-facts">
-        <li>Duur <span>1 dag (360 min)</span></li>
-        <li>Niveau <span>Beginner tot gevorderd</span></li>
-        <li>Inclusief <span>Theorieboek + Starterkit</span></li>
-        <li>Afronding <span>Officieel certificaat</span></li>
+          <li><span class="academy-facts-label">Duur</span><span class="academy-facts-value">3 tot 4 uur</span></li>
+          <li><span class="academy-facts-label">Niveau</span><span class="academy-facts-value">Beginner tot gevorderd</span></li>
+          <li><span class="academy-facts-label">Inclusief</span><span class="academy-facts-value">Browlamination starterkit</span></li>
+          <li><span class="academy-facts-label">Afronding</span><span class="academy-facts-value"><span aria-label="Niet van toepassing">&mdash;</span></span></li>
       </ul>
+      <div class="academy-content">
+        <span class="academy-content-label">Cursusinhoud</span>
+        <ul class="academy-list">
+          <li>Brow Lamination</li>
+          <li>Brow Mapping &amp; gezichtsanalyse</li>
+          <li>Brow Shaping (waxen, epileren &amp; trimmen)</li>
+          <li>Haarstructuur &amp; haargroei</li>
+          <li>Productkennis &amp; inwerktijden</li>
+          <li>Preventie van haarbeschadiging</li>
+          <li>Hygi&euml;ne &amp; contra-indicaties</li>
+          <li>Klantconsult &amp; behandeladvies</li>
+          <li>Veelvoorkomende behandelfouten</li>
+          <li>Aftercare &amp; nazorg</li>
+          <li>Praktijktraining op een model</li>
+        </ul>
+      </div>
       <div class="academy-bottom">
-        <div class="academy-price">&euro;899</div>
-        <a href="https://wa.me/31613310529?text=Hoi%20Dilan%2C%20ik%20heb%20interesse%20in%20de%20Allround%20Brow%20Artist%20Cursus." target="_blank" rel="noopener" class="btn btn-fill">Aanmelden via WhatsApp</a>
-        <a href="mailto:dgbrowss@gmail.com?subject=Aanmelding%20Allround%20Brow%20Artist%20Cursus" class="btn btn-outline">Aanmelden via e-mail</a>
-        <a href="#contact" class="btn btn-outline" data-course="Academy: Allround Brow Artist Cursus">Stel je vraag</a>
+        <a href="https://wa.me/31613310529?text=Hoi%20Dilan%2C%20ik%20wil%20me%20aanmelden%20voor%20de%20cursus%20Brow%20Lamination%2C%20Mapping%20%26%20Shaping%20(%E2%82%AC599)." target="_blank" rel="noopener" class="btn btn-fill">Aanmelden via WhatsApp</a>
+        <a href="mailto:dgbrowss@gmail.com?subject=Aanmelding%20cursus%20Brow%20Lamination%2C%20Mapping%20%26%20Shaping" class="btn btn-outline">Aanmelden via e-mail</a>
+        <a href="#contact" class="btn btn-outline" data-course="Academy: Brow Lamination, Mapping &amp; Shaping">Stel je vraag</a>
       </div>
     </article>
     <article class="academy-card reveal reveal-delay-1">
-      <span class="academy-tag">Specialisatie</span>
-      <h3>Browlamination, Browmapping &amp; Shaping</h3>
+      <span class="academy-tag">Uitgebreide opleiding</span>
+      <h3>Allround Brow Artist</h3>
+      <div class="academy-price">&euro;899</div>
+      <p class="academy-intro">Een uitgebreidere opleiding waarin naast de basistechnieken ook Hybrid Tint, kleurtheorie, huid- en haarkennis en ondernemerschap aan bod komen.</p>
       <ul class="academy-facts">
-        <li>Onderdelen <span>Browlamination<br>Browmapping<br>Brow Shaping</span></li>
-        <li>Inclusief <span>Browlamination starterkit</span></li>
+          <li><span class="academy-facts-label">Duur</span><span class="academy-facts-value">1 dag (360 min)</span></li>
+          <li><span class="academy-facts-label">Niveau</span><span class="academy-facts-value">Beginner tot gevorderd</span></li>
+          <li><span class="academy-facts-label">Inclusief</span><span class="academy-facts-value">Theorieboek + starterkit</span></li>
+          <li><span class="academy-facts-label">Afronding</span><span class="academy-facts-value">Officieel certificaat</span></li>
       </ul>
+      <div class="academy-content">
+        <span class="academy-content-label">Cursusinhoud</span>
+        <ul class="academy-list">
+          <li>Brow Lamination</li>
+          <li>Brow Mapping &amp; gezichtsanalyse</li>
+          <li>Brow Shaping (waxen, epileren &amp; trimmen)</li>
+          <li>Hybrid Tint</li>
+          <li>Kleurtheorie &amp; kleurmenging</li>
+          <li>Huid- en haarkennis</li>
+          <li>Productkennis &amp; inwerktijden</li>
+          <li>Hygi&euml;ne &amp; contra-indicaties</li>
+          <li>Klantconsult &amp; behandeladvies</li>
+          <li>Veelvoorkomende behandelfouten</li>
+          <li>Aftercare &amp; nazorg</li>
+          <li>Praktijktraining op een model</li>
+          <li>Ondernemerschap &amp; prijsbepaling</li>
+        </ul>
+      </div>
       <div class="academy-bottom">
-        <div class="academy-price">&euro;599</div>
-        <a href="https://wa.me/31613310529?text=Hoi%20Dilan%2C%20ik%20heb%20interesse%20in%20de%20cursus%20Browlamination%2C%20Browmapping%20%26%20Shaping." target="_blank" rel="noopener" class="btn btn-fill">Aanmelden via WhatsApp</a>
-        <a href="mailto:dgbrowss@gmail.com?subject=Aanmelding%20cursus%20Browlamination%2C%20Browmapping%20%26%20Shaping" class="btn btn-outline">Aanmelden via e-mail</a>
-        <a href="#contact" class="btn btn-outline" data-course="Academy: Browlamination, Browmapping &amp; Shaping">Stel je vraag</a>
+        <a href="https://wa.me/31613310529?text=Hoi%20Dilan%2C%20ik%20wil%20me%20aanmelden%20voor%20de%20Allround%20Brow%20Artist%20cursus%20(%E2%82%AC899)." target="_blank" rel="noopener" class="btn btn-fill">Aanmelden via WhatsApp</a>
+        <a href="mailto:dgbrowss@gmail.com?subject=Aanmelding%20Allround%20Brow%20Artist%20cursus" class="btn btn-outline">Aanmelden via e-mail</a>
+        <a href="#contact" class="btn btn-outline" data-course="Academy: Allround Brow Artist">Stel je vraag</a>
       </div>
     </article>
   </div>
@@ -872,8 +919,8 @@ footer { background: var(--ink); border-top: 1px solid var(--border); padding: 5
           <option>Ombré Powderbrows</option>
           <option>Lip Blush</option>
           <option>Beauty Spot (schoonheidsvlekje)</option>
-          <option>Academy: Allround Brow Artist Cursus</option>
-          <option>Academy: Browlamination, Browmapping &amp; Shaping</option>
+          <option>Academy: Brow Lamination, Mapping &amp; Shaping</option>
+          <option>Academy: Allround Brow Artist</option>
           <option>Vrijblijvend advies</option>
         </select>
       </div>
